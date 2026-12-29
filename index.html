@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf Crew</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; box-sizing: border-box; padding: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font: 17px/1.5 system-ui, sans-serif; text-align: center;
+    background: #eef6f8; color: #12343f;
+  }
+  h1 { margin: 0 0 24px; font-size: 28px; }
+  .btn {
+    display: block; padding: 16px 32px; border-radius: 12px;
+    background: #0b6478; color: #fff; font-weight: 600; text-decoration: none;
+  }
+  p { max-width: 320px; margin: 24px 0 12px; }
+  .here { color: inherit; padding: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d2229; color: #e3f1f4; }
+  }
+</style>
+</head>
+<body>
+  <h1>Surf Crew</h1>
+  <a class="btn" id="open" href="https://surf-crew-public-preview.streamlit.app/?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio">Apri nel browser</a>
+  <p>Non si apre? Tocca i tre puntini in alto e scegli "Apri nel browser esterno".</p>
+  <a class="here" id="here" href="https://surf-crew-public-preview.streamlit.app/?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio">Continua qui</a>
+
+<script>
+  // Per cambiare destinazione, modifica questo indirizzo e i due link qui sopra.
+  var DEST = "https://surf-crew-public-preview.streamlit.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio";
+
+  var ua = navigator.userAgent;
+  var inApp = /Instagram|FBAN|FBAV/i.test(ua);
+  var target = DEST;
+
+  if (inApp && /iPhone|iPad|iPod/i.test(ua)) {
+    target = "x-safari-" + DEST;
+  } else if (inApp && /Android/i.test(ua)) {
+    target = "intent://" + DEST.replace(/^https:\/\//, "") +
+      "#Intent;scheme=https;action=android.intent.action.VIEW;" +
+      "category=android.intent.category.BROWSABLE;" +
+      "S.browser_fallback_url=" + encodeURIComponent(DEST) + ";end";
+  }
+
+  document.getElementById("open").href = target;
+
+  if (inApp) {
+    // La pagina resta visibile, cosi il pulsante funziona se il passaggio automatico viene bloccato.
+    setTimeout(function () { location.href = target; }, 150);
+  } else {
+    location.replace(DEST);
+  }
+</script>
+</body>
+</html>
